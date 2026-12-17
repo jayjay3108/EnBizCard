@@ -1,0 +1,70 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices"
+  ],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "timezone": "Europe/Berlin",
+  "automerge": false,
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "labels": [
+    "dependencies",
+    "renovate"
+  ],
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true,
+      "addLabels": [
+        "major-update"
+      ]
+    },
+    {
+      "matchManagers": [
+        "npm"
+      ],
+      "groupName": "JavaScript dependencies",
+      "addLabels": [
+        "javascript",
+        "npm"
+      ]
+    },
+    {
+      "matchPackageNames": [
+        "nuxt",
+        "vue"
+      ],
+      "groupName": "Nuxt and Vue framework",
+      "addLabels": [
+        "framework",
+        "nuxt",
+        "vue"
+      ]
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "addLabels": [
+        "docker",
+        "container"
+      ]
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions",
+      "addLabels": [
+        "ci-cd",
+        "github-actions"
+      ]
+    }
+  ],
+  "description": "Standalone Renovate configuration for public repository jayjay3108/EnBizCard"
+}
